@@ -4,13 +4,55 @@ import type { WeatherData } from "../types/weather";
 import { WeatherCard } from "./WeatherCard";
 
 const dailyForecast = [
-  { date: "2026-12-17", max: 29, min: 20, code: 0, description: "Céu limpo" },
-  { date: "2026-12-18", max: 28, min: 19, code: 1, description: "Principalmente limpo" },
-  { date: "2026-12-19", max: 27, min: 18, code: 2, description: "Parcialmente nublado" },
-  { date: "2026-12-20", max: 26, min: 17, code: 3, description: "Nublado" },
-  { date: "2026-12-21", max: 25, min: 16, code: 45, description: "Nevoeiro" },
-  { date: "2026-12-22", max: 24, min: 15, code: 51, description: "Garoa leve" },
-  { date: "2026-12-23", max: 23, min: 14, code: 95, description: "Tempestade" },
+  {
+    date: "2026-12-17",
+    max: 29,
+    min: 20,
+    code: 0,
+    description: "Céu limpo",
+  },
+  {
+    date: "2026-12-18",
+    max: 28,
+    min: 19,
+    code: 1,
+    description: "Principalmente limpo",
+  },
+  {
+    date: "2026-12-19",
+    max: 27,
+    min: 18,
+    code: 2,
+    description: "Parcialmente nublado",
+  },
+  {
+    date: "2026-12-20",
+    max: 26,
+    min: 17,
+    code: 3,
+    description: "Encoberto",
+  },
+  {
+    date: "2026-12-21",
+    max: 25,
+    min: 16,
+    code: 45,
+    description: "Névoa",
+  },
+  {
+    date: "2026-12-22",
+    max: 24,
+    min: 15,
+    code: 51,
+    description: "Chuvisco leve",
+  },
+  {
+    date: "2026-12-23",
+    max: 23,
+    min: 14,
+    code: 95,
+    description: "Tempestade",
+  },
 ];
 
 const weather: WeatherData = {

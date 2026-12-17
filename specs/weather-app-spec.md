@@ -52,7 +52,7 @@ previsão diária dos próximos 7 dias usando a Open-Meteo, sem autenticação.
 ### F5: Previsão diária de 7 dias
 
 - **CA5.1:** DADO uma localização selecionada, QUANDO o clima for carregado, ENTÃO exatamente 7 dias de previsão são apresentados.
-- **CA5.2:** DADO um dia da previsão, QUANDO ele for apresentado, ENTÃO suas temperaturas máxima e mínima são exibidas em Celsius.
+- **CA5.2:** DADO um dia da previsão, QUANDO ele for apresentado, ENTÃO sua data e suas temperaturas máxima e mínima são exibidas em Celsius.
 - **CA5.3:** DADO um dia da previsão, QUANDO ele for apresentado, ENTÃO sua condição climática WMO possui descrição e representação visual.
 
 ## Contrato observável
@@ -61,7 +61,7 @@ previsão diária dos próximos 7 dias usando a Open-Meteo, sem autenticação.
 - Ação de busca: botão "Buscar", desabilitado quando o campo está vazio.
 - Resultado: botão com nome acessível "Selecionar {cidade}, {país}".
 - Clima atual: região com nome acessível "Clima atual para {cidade}".
-- Previsão diária: região com nome acessível "Previsão de 7 dias para {cidade}", contendo exatamente sete entradas.
+- Previsão diária: região com nome acessível "Previsão de 7 dias para {cidade}", contendo exatamente sete entradas; cada entrada apresenta data, máxima e mínima em Celsius e condição WMO descrita e representada visualmente.
 - Erros: elementos com `role="alert"`.
 
 ## Histórico

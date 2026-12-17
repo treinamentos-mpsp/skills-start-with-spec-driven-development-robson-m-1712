@@ -66,7 +66,7 @@ primeiro este plano e coordena os deltas derivados antes de nova implementação
 |---|---|
 | `WeatherData` | Acrescentar `daily` com arrays de data, máxima, mínima e código WMO |
 | Open-Meteo Forecast | Solicitar `daily=temperature_2m_max,temperature_2m_min,weather_code`, `timezone=auto` e `forecast_days=7` |
-| `WeatherCard` | Preservar a região de clima atual e acrescentar uma região acessível com sete entradas diárias |
+| `WeatherCard` | Preservar a região de clima atual e acrescentar uma região acessível com sete entradas diárias, exibindo data brasileira, máxima e mínima em Celsius e condição WMO descrita e representada visualmente |
 | Testes | Usar fixtures com valores distintos e provar serviço, componente e jornada E2E |
 
 Os arrays de `daily` são relacionados pelo mesmo índice: `time[i]`,
@@ -80,15 +80,27 @@ representam o mesmo dia.
 | Modelo Diário | Estender `WeatherData` com os arrays retornados pela API | Criar uma segunda árvore de estado | Mantém clima atual e previsão na mesma resposta |
 | Período | `forecast_days=7` | Cortar um retorno maior na UI | O contrato é aplicado na fronteira externa |
 | Campos | Solicitar apenas máxima, mínima e `weather_code` | Solicitar todos os campos diários | Evita dados sem requisito |
-| Apresentação | Estender `WeatherCard` | Criar outro fluxo de seleção | Preserva a jornada existente |
+| Apresentação | Estender `WeatherCard` com região nomeada, datas no formato `dd/mm/aaaa`, temperaturas em Celsius e condição WMO com descrição e emoji | Criar outro fluxo de seleção | Preserva a jornada e mantém unidades e leitura de datas consistentes |
 
 ### Estratégia de testes do delta
 
 | Critério | Serviço | Componente | E2E |
 |---|---|---|---|
 | CA5.1 | Prova `forecast_days=7` e sete datas retornadas | Prova exatamente sete entradas | Prova sete entradas após busca e seleção |
-| CA5.2 | Prova os arrays `temperature_2m_max` e `temperature_2m_min` | Prova máxima e mínima associadas a cada dia | Prova máxima e mínima na jornada |
+| CA5.2 | Prova os arrays `temperature_2m_max` e `temperature_2m_min` | Prova data, máxima e mínima associadas a cada dia | Prova data, máxima e mínima na jornada |
 | CA5.3 | Prova o array `weather_code` | Prova descrição e representação WMO por dia | Prova a condição na jornada |
 
 A cobertura de F2 permanece nos testes existentes de serviço, componente e
 E2E para detectar regressão do clima atual.
+
+### Feedback de validação do componente
+
+A primeira execução de `src/components/WeatherCard.test.tsx` após a apresentação
+da previsão falhou em CA5.3: a fixture esperava "Nublado" para o código WMO 3,
+mas o mapeamento existente em `src/lib/wmo.ts` retorna "Encoberto". A inspeção
+da fixture também encontrou descrições divergentes para os códigos 45 e 51.
+
+**Replanejamento:** preservar o mapeamento WMO existente e ajustar os rótulos da
+fixture para corresponder a ele (3: "Encoberto", 45: "Névoa", 51: "Chuvisco
+leve"). A repetição do teste de componente passou (4 testes). Não alterar E2E
+nem o contrato do `App`.

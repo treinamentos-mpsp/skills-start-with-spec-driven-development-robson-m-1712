@@ -17,7 +17,8 @@ consultar outra aplicação para conhecer a tendência do tempo.
    o clima atual.
 - A mesma experiência apresenta a previsão dos próximos 7 dias para a cidade
    selecionada.
-- Cada dia apresenta a condição climática e as temperaturas máxima e mínima.
+- Cada dia apresenta a data, a condição climática e as temperaturas máxima e
+   mínima.
 
 ## Restrições
 
@@ -27,8 +28,9 @@ consultar outra aplicação para conhecer a tendência do tempo.
 - Previsão horária, cidades favoritas e notificações não fazem parte deste
    pedido.
 
-## Dúvidas
+## Decisões de apresentação
 
-- Como a seção de previsão será identificada de forma acessível?
-- Como datas e unidades serão apresentadas de modo consistente com o produto
-   atual?
+- A previsão é identificada pela região acessível "Previsão de 7 dias para
+   {cidade}".
+- Cada dia apresenta a data no formato brasileiro, as temperaturas máxima e
+   mínima em Celsius e a condição climática.
