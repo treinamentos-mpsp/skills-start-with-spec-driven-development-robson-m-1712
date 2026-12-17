@@ -104,3 +104,23 @@ da fixture também encontrou descrições divergentes para os códigos 45 e 51.
 fixture para corresponder a ele (3: "Encoberto", 45: "Névoa", 51: "Chuvisco
 leve"). A repetição do teste de componente passou (4 testes). Não alterar E2E
 nem o contrato do `App`.
+
+### Feedback E2E e replanejamento
+
+Na execução E2E determinística, os 4 cenários baseline passaram; a nova
+jornada de previsão falhou no primeiro dia. O localizador
+`getByText('Céu limpo', { exact: true })` não encontrou a descrição porque
+ela compartilha o `span` com o emoji. O contexto do Playwright mostra a
+descrição e a imagem visíveis.
+
+**Decisão:** preservar a aplicação e os critérios de aceite, inclusive CA5.3
+(descrição e representação visual da condição WMO por dia). Ajustar apenas o
+localizador da descrição visível no teste E2E, mantendo-o restrito a cada
+entrada e sem exigir correspondência textual exata do elemento que inclui o
+emoji. Manter as verificações separadas do nome acessível da imagem e do emoji,
+assim como as demais verificações da jornada.
+
+**Próxima validação:** repetir a suíte E2E determinística com `pnpm test:e2e`,
+preservando a interceptação das APIs externas e as fixtures. Confirmar os
+4 cenários baseline e a nova jornada, incluindo todas as sete entradas; se a
+validação continuar vermelha, registrar o feedback e retornar ao planejamento.
