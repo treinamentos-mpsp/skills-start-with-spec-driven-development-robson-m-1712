@@ -7,7 +7,7 @@ interface WeatherCardProps {
 }
 
 export function WeatherCard({ data }: WeatherCardProps) {
-  const { location, current } = data;
+  const { location, current, daily } = data;
   const description = getWmoDescription(current.weather_code);
 
   return (
@@ -48,6 +48,56 @@ export function WeatherCard({ data }: WeatherCardProps) {
           {current.relative_humidity_2m}%
         </p>
       </div>
+
+      <section
+        className="mt-6 border-t border-gray-200 pt-4"
+        aria-label={`Previsão de 7 dias para ${location.name}`}
+      >
+        <h3 className="mb-3 text-lg font-semibold text-gray-800">
+          Próximos 7 dias
+        </h3>
+        <ul className="space-y-2">
+          {daily.time.map((date, index) => {
+            const forecastDescription = getWmoDescription(
+              daily.weather_code[index],
+            );
+            const formattedDate = new Intl.DateTimeFormat("pt-BR", {
+              day: "2-digit",
+              month: "2-digit",
+              year: "numeric",
+            }).format(new Date(`${date}T00:00:00`));
+
+            return (
+              <li
+                key={date}
+                className="grid grid-cols-2 gap-2 rounded-lg bg-gray-50 px-3 py-2 text-sm text-gray-600"
+              >
+                <time className="font-medium text-gray-800" dateTime={date}>
+                  {formattedDate}
+                </time>
+                <span className="justify-self-end">
+                  <span
+                    className="mr-1"
+                    role="img"
+                    aria-label={forecastDescription}
+                  >
+                    {getWmoEmoji(daily.weather_code[index])}
+                  </span>
+                  {forecastDescription}
+                </span>
+                <span>
+                  Máxima:{" "}
+                  {formatTemperature(daily.temperature_2m_max[index], "C")}
+                </span>
+                <span className="justify-self-end">
+                  Mínima:{" "}
+                  {formatTemperature(daily.temperature_2m_min[index], "C")}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
     </section>
   );
 }
